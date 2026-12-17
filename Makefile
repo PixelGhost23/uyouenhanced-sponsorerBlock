@@ -27,8 +27,10 @@ PACKAGE_VERSION = $(YOUTUBE_VERSION)-$(UYOU_VERSION)
 
 # The tweaks to include. Leave some out with    make package EXCLUDE="YouPiP YTIcons"
 # or name all the ones you want with            make package TWEAKS="YouPiP YTUHD"
-DEFAULT_TWEAKS = DontEatMyContent FLEX ReturnYouTubeDislikes YTABConfig YTHoldForSpeed YTClassicVideoQuality YTIcons YTweaks YouLoop YouPiP YouQuality YouSlider YouSpeed YouTimeStamp YouTubeLegacy
-ALL_TWEAKS = $(DEFAULT_TWEAKS) iSponsorBlock YouMute YTUHD
+# iSponsorBlock is on by default (pinned to Galactic-Dev/iSponsorBlock with the YT 21.50.x crash fix,
+# plus the durationLabel shim in Sources/uYouPlus.xm). Leave it out with EXCLUDE="iSponsorBlock".
+DEFAULT_TWEAKS = DontEatMyContent FLEX ReturnYouTubeDislikes YTABConfig YTHoldForSpeed YTClassicVideoQuality YTIcons YTweaks YouLoop YouPiP YouQuality YouSlider YouSpeed YouTimeStamp YouTubeLegacy iSponsorBlock
+ALL_TWEAKS = $(DEFAULT_TWEAKS) YouMute YTUHD
 TWEAKS ?= $(DEFAULT_TWEAKS)
 
 ifneq ($(filter-out $(ALL_TWEAKS),$(TWEAKS) $(EXCLUDE)),)
